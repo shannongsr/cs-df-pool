@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "generated": "2026-08-26",
+  "checkpoint_count": 30,
+  "total_bytes": 6616437,
+  "checkpoints": [
+    {
+      "experiment": "historical_nsw",
+      "path": "checkpoints/historical_nsw/gate2_screen_PatchTST_lite_seed17.pt",
+      "bytes": 310028,
+      "sha256": "678edcacf8f1797ca62976a2c6beae34d25f741008f175f7beb42205a3a00778"
+    },
+    {
+      "experiment": "historical_nsw",
+      "path": "checkpoints/historical_nsw/gate2_screen_PatchTST_lite_seed23.pt",
+      "bytes": 310028,
+      "sha256": "f54e2b81f8eed4e94694ba99b30ccaa121357094b1a87ca77a18082e400fdac7"
+    },
+    {
+      "experiment": "historical_nsw",
+      "path": "checkpoints/historical_nsw/gate2_screen_PatchTST_lite_seed31.pt",
+      "bytes": 310028,
+      "sha256": "e812494f40337790147b44bef7abb5d3730c9facec0766b02e47c59cb530eada"
+    },
+    {
+      "experiment": "historical_nsw",
+      "path": "checkpoints/historical_nsw/tcn_gate2_cqr_seed17.pt",
+      "bytes": 160655,
+      "sha256": "8d5849278780e59379944c4e9d362cae8d940944be90dc57503a150685996f11"
+    },
+    {
+      "experiment": "historical_nsw",
+      "path": "checkpoints/historical_nsw/tcn_gate2_cqr_seed23.pt",
+      "bytes": 160655,
+      "sha256": "098e748eb4cea59197800a631283ada1e114515e047e89ecd0198f522d8a71ac"
+    },
+    {
+      "experiment": "historical_nsw",
+      "path": "checkpoints/historical_nsw/tcn_gate2_cqr_seed31.pt",
+      "bytes": 160655,
+      "sha256": "8bfbe284a7143a62bba121ea6bc9af1b2d712277da4dda60b275fcb76edf7a6f"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_BiGRU_seed17.pt",
+      "bytes": 414957,
+      "sha256": "93ed45287a47ec8781f66c4225f4f2fac31bdaa996b9883d656ae1f7e8abcc5c"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_BiGRU_seed23.pt",
+      "bytes": 414957,
+      "sha256": "900bbf839e8cc15780845dca84abcfb960f233909040fca2f9afb83f68c3b0fd"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_BiGRU_seed31.pt",
+      "bytes": 414957,
+      "sha256": "ba9bd7aacb450dfa65f81fcbb3af22eb432c1a87d0edaebe21c2bd48629f5e4e"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_DLinear_seed17.pt",
+      "bytes": 6229,
+      "sha256": "15f397550b176ddd0815fdd2b93fa3108d204e635b71682b7fadd6f47f4f1b2f"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_DLinear_seed23.pt",
+      "bytes": 6229,
+      "sha256": "c057806bc101530d0c904a962b74b35455e988f940ec74196137330d67df3684"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_DLinear_seed31.pt",
+      "bytes": 6229,
+      "sha256": "87686fa15ee9fb6e370e56d0973b8f6651560629fec8fd2ff41fa43703ec84e1"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_LSTM_seed17.pt",
+      "bytes": 210757,
+      "sha256": "0d2b3be55fe43f4f64fde6d35e3e7872608cbbffc3f6e3113d50f369870bda77"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_LSTM_seed23.pt",
+      "bytes": 210757,
+      "sha256": "3d1d41d455afdfe7d152d0fd41dddc479a58e853ac8165e8da13028bee7455a0"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_LSTM_seed31.pt",
+      "bytes": 210757,
+      "sha256": "5d836041a5a6b145c368079557ba8cfb8d55fa95266391e0a5f2373bc0f464b5"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_PatchTST_lite_seed17.pt",
+      "bytes": 310348,
+      "sha256": "2d995bfc6403741ce4b151395847c5733875e49e3186f3687ea20532da689a91"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_PatchTST_lite_seed23.pt",
+      "bytes": 310348,
+      "sha256": "6d60acdfe7542968f1b125ee28b5416705ef57ecaa3595ac325f8f873cd6c0f6"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/gate2_screen_PatchTST_lite_seed31.pt",
+      "bytes": 310348,
+      "sha256": "bf2b74282dcfc01d6c3bee689a3f8a9fb9a6a8c0c54ea2b6aa04c326a10d786e"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/tcn_gate2_cqr_seed17.pt",
+      "bytes": 160911,
+      "sha256": "0f745fff70477ef116cd49ee33b7ab363ed26c609776fc6b24d46ab6cd5dec26"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/tcn_gate2_cqr_seed23.pt",
+      "bytes": 160911,
+      "sha256": "b7e34ebf6df9c4d6ca25d44baec03290b9ce55596994994473b4454276808c26"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/tcn_gate2_cqr_seed31.pt",
+      "bytes": 160911,
+      "sha256": "51934add8c7feefb4eb9c62cad88b1e2765c673d9b5f223bf6e769e5cdc6092d"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/tcn_gate2_seed17.pt",
+      "bytes": 160911,
+      "sha256": "f39d1b0f475f436f1e4aef94194b689fbaff9ca0abae82102998c17fad849b76"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/tcn_gate2_seed23.pt",
+      "bytes": 160911,
+      "sha256": "8c7ba81c9ae71110ab44e7b956922a77117186c9f789446935cfffdafd89ea50"
+    },
+    {
+      "experiment": "historical_vic",
+      "path": "checkpoints/historical_vic/tcn_gate2_seed31.pt",
+      "bytes": 160911,
+      "sha256": "736d1e3abff316a82f87b73cfde4959fe34561960c683c43772bc9b4b5aebd56"
+    },
+    {
+      "experiment": "vic_2024_5min",
+      "path": "checkpoints/vic_2024_5min/gate2_screen_PatchTST_lite_seed17.pt",
+      "bytes": 310028,
+      "sha256": "5f3eedddab6a06de3a0d16a3830a5c6a51bf82525d18b4b3056622102be20ff2"
+    },
+    {
+      "experiment": "vic_2024_5min",
+      "path": "checkpoints/vic_2024_5min/gate2_screen_PatchTST_lite_seed23.pt",
+      "bytes": 310028,
+      "sha256": "79d3eaa44695ba9a07944aab423c33c7e3de9d5439dca862e502d5e6924ed055"
+    },
+    {
+      "experiment": "vic_2024_5min",
+      "path": "checkpoints/vic_2024_5min/gate2_screen_PatchTST_lite_seed31.pt",
+      "bytes": 310028,
+      "sha256": "dfdc6cf4034db888f35e7a26436b3096496af577eda6d9c8c87f26e97e1b329c"
+    },
+    {
+      "experiment": "vic_2024_5min",
+      "path": "checkpoints/vic_2024_5min/tcn_gate2_cqr_seed17.pt",
+      "bytes": 160655,
+      "sha256": "97a190f7a4bb73948d297c149064999eababbacad26300bb6b3ab191b736c9eb"
+    },
+    {
+      "experiment": "vic_2024_5min",
+      "path": "checkpoints/vic_2024_5min/tcn_gate2_cqr_seed23.pt",
+      "bytes": 160655,
+      "sha256": "943bf510c4ef37894fe639705c41a84ce4bb1a489b4909f4a37a5e07f9dee80f"
+    },
+    {
+      "experiment": "vic_2024_5min",
+      "path": "checkpoints/vic_2024_5min/tcn_gate2_cqr_seed31.pt",
+      "bytes": 160655,
+      "sha256": "33a13afde5ee75ab7b8c19208648145a55afaa27c6848d5342b09a7bc41a5e61"
+    }
+  ]
+}

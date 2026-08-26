@@ -1,0 +1,30 @@
+# Gate 2 adaptive-CQR runtime configuration.
+# The rolling update is causal: y_t is admitted only after the t+1 forecast
+# has been issued and the observation is available. Window selection is made
+# on the validation-calibration partition only.
+
+base_config: configs/provenance/experiment_vic_gate2_cqr_mps.yaml
+gate: Gate 2 adaptive uncertainty correction
+
+model_selection:
+  validation_tune_fraction: 0.70
+  validation_calibration_fraction: 0.30
+  split_method: chronological
+  early_stopping_split: validation_tune_only
+
+calibration:
+  method: rolling_adaptive_cqr
+  nominal_coverage: 0.80
+  score: max(q10_minus_y, y_minus_q90, 0)
+  initial_fit_on: validation_calibration_only
+  window_candidates: [48, 96, 336, 672]
+  window_selection: validation_calibration_only
+  selected_window_by_seed: {17: 96, 23: 96, 31: 96}
+  test_update: prior_realized_observation_only
+  test_observations_used_for_selection: false
+
+runtime:
+  device: mps
+  context_steps: 336
+  horizon_steps: 1
+  development_seeds: [17, 23, 31]

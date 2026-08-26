@@ -1,0 +1,37 @@
+# Gate 2 CQR-calibrated runtime configuration.
+# Derived from experiment_vic_gate2_mps.yaml. The test period is never used
+# for model selection, calibration-margin fitting, or threshold estimation.
+
+base_config: configs/provenance/experiment_vic_gate2_mps.yaml
+gate: Gate 2 recalibration
+
+model_selection:
+  validation_tune_fraction: 0.70
+  validation_calibration_fraction: 0.30
+  split_method: chronological
+  early_stopping_split: validation_tune_only
+
+calibration:
+  method: split_cqr_additive_margin
+  nominal_coverage: 0.80
+  score: max(q10_minus_y, y_minus_q90, 0)
+  fit_on: validation_calibration_only
+  applied_to: validation_and_test
+  test_observations_used: false
+
+runtime:
+  device: mps
+  batch_size: 4096
+  max_epochs: 80
+  early_stopping_patience: 10
+  context_steps: 336
+  horizon_steps: 1
+  channels: [32, 32, 32, 32, 32, 32]
+  kernel_size: 3
+  dilations: [1, 2, 4, 8, 16, 32]
+  dropout: 0.10
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  development_seeds: [17, 23, 31]

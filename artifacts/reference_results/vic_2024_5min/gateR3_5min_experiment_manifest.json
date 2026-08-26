@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "gate": "R3",
+  "dataset": "data/processed/VIC_NEM_5min_2024.csv",
+  "dataset_sha256": "ac6362bbbd5f16f471281927b00dff60de0efe27b22b2151959e4487d91eaea8",
+  "period": "2024",
+  "region": "VIC1",
+  "resolution_minutes": 5,
+  "splits": {
+    "train_end_exclusive": "2024-09-01 00:00:00",
+    "validation_end_exclusive": "2024-11-01 00:00:00"
+  },
+  "raw_context_steps": 2016,
+  "model_input_steps": 336,
+  "context_days": 7,
+  "input_sampling_minutes": 30,
+  "target_resolution_minutes": 5,
+  "rolling_cqr_steps": 4032,
+  "rolling_cqr_days": 14,
+  "seeds": [
+    17,
+    23,
+    31
+  ],
+  "models": [
+    "CQR_TCN",
+    "Lightweight_PatchTST"
+  ],
+  "method_scope": "two-component robustness variant; not the full six-component historical model bank",
+  "block_bootstrap_days": [
+    3,
+    7,
+    14
+  ],
+  "primary_block_bootstrap_days": 7,
+  "inference_hierarchy": "seven-day circular block-bootstrap CI is primary; three- and fourteen-day CIs assess block-length sensitivity; Wilcoxon is secondary",
+  "rooftop_pv_alignment": "AEMO ROOFTOP_PV_ACTUAL TYPE=MEASUREMENT is reported at 30-minute interval endings and causally forward-filled onto subsequent five-minute feature timestamps until the next release",
+  "trust_region_used": false,
+  "test_prices_used_for_parameter_estimation": false
+}

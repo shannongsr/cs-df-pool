@@ -1,0 +1,42 @@
+# Gate 3 economic backtester configuration.
+# Future RRP is accepted only by the ex-post loss evaluator.
+
+base_config: configs/provenance/experiment_vic_gate2_adaptive_cqr_mps.yaml
+gate: Gate 3 economic backtester and non-fuzzy baselines
+
+primary_forecast:
+  model: AdaptiveCQR_TCN
+  seeds: [17, 23, 31]
+  test_prediction_source: results/predictions/adaptive_tcn_seed{seed}_test.csv
+  decision_point: q50
+  intervals: [q10, q90]
+
+economic_loss:
+  actual_wind_policy: clip_below_zero_for_physical_economic_quantity
+  raw_actual_preserved_for_audit: true
+  primary_price_weight: max(abs(rrp_t_plus_1), 1.0)
+  alternative_price_weights:
+    - max(abs(rrp_t_plus_1), 5.0)
+    - max(rrp_t_plus_1, 0.0)
+  penalty_ratios_under_to_over: [[1, 1], [2, 1], [3, 1], [1, 2], [1, 3]]
+  main_penalty_ratio: [2, 1]
+  interval_unit: MWh
+  loss_unit: AUD-equivalent exposure
+  aggregation: daily
+
+baselines:
+  methods:
+    - AdaptiveCQR_TCN
+    - Persistence
+    - FixedBias
+    - PriceThreshold
+    - CostSensitive
+    - InterpolatedDecisionQuantile
+  parameter_fit: training_or_validation_only
+  future_price_in_decisions: false
+  price_thresholds: training_price_q33_q67
+  adjustment_scale: 0.05_times_training_wind_q99
+
+audit:
+  extreme_price_threshold: training_abs_price_q99
+  hand_check_rows: [minimum_price, maximum_abs_price, maximum_wind, median_test_timestamp]

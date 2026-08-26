@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "CS-DF-Pool research code"
+type: software
+version: 0.1.0
+date-released: 2026-08-26
+repository-code: "https://github.com/shannongsr/cs-df-pool"
+authors:
+  - family-names: Guo
+    given-names: Shirong
+  - family-names: Zhang
+    given-names: Jingxuan
+  - family-names: Cui
+    given-names: Xi
+  - family-names: Wang
+    given-names: Kunfu
+preferred-citation:
+  type: article
+  title: "Decision-Focused Quantile Pooling with Uncertainty Calibration for Cost-Sensitive Probabilistic Wind Power Forecasting and Market-Oriented Evaluation"
+  authors:
+    - family-names: Guo
+      given-names: Shirong
+    - family-names: Zhang
+      given-names: Jingxuan
+    - family-names: Cui
+      given-names: Xi
+    - family-names: Wang
+      given-names: Kunfu

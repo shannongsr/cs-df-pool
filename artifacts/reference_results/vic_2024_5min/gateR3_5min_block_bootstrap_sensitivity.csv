@@ -1,0 +1,4 @@
+comparison,block_length_days,bootstrap_repetitions,n_calendar_days,mean_improvement_AUD,block_bootstrap_95ci_low_AUD,block_bootstrap_95ci_high_AUD,prespecified_primary
+TwoComponent_CS_DFPool_5min vs CostSensitive_CQR_TCN_5min,3,5000,61,5923.674771351812,3446.286813845781,8307.374545479464,False
+TwoComponent_CS_DFPool_5min vs CostSensitive_CQR_TCN_5min,7,5000,61,5923.674771351812,3866.8875683462734,8134.457456375226,True
+TwoComponent_CS_DFPool_5min vs CostSensitive_CQR_TCN_5min,14,5000,61,5923.674771351812,3818.3818859485623,7816.167372594735,False

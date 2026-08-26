@@ -1,0 +1,2 @@
+n_calendar_days,n_seeds_averaged,mean_daily_improvement_AUD,median_daily_improvement_AUD,win_rate,wilcoxon_p_value,block_bootstrap_95ci_low,block_bootstrap_95ci_high,block_length_days,bootstrap_repetitions
+61,3,5923.674771351812,6912.013908102876,0.7213114754098361,2.0172096346302785e-05,3866.8875683462734,8134.457456375226,7,5000

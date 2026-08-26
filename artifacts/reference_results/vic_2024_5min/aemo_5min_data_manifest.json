@@ -1,0 +1,415 @@
+{
+  "source": "AEMO MMSDM historical archive and October 2024 NEM Generation Information",
+  "region": "VIC1",
+  "year": 2024,
+  "frequency_minutes": 5,
+  "rows": 105408,
+  "start": "2024-01-01 00:05:00",
+  "end": "2025-01-01 00:00:00",
+  "wind_duids": [
+    "ARWF1",
+    "BALDHWF1",
+    "BRYB1WF1",
+    "BRYB2WF2",
+    "BULGANA1",
+    "CBWF1",
+    "CHALLHWF",
+    "CHPSTWF1",
+    "CHYTWF1",
+    "CODRNGTON",
+    "CROWLWF1",
+    "DIAPURWF1",
+    "DUNDWF1",
+    "DUNDWF2",
+    "DUNDWF3",
+    "ELAINWF1",
+    "FNWF1",
+    "HD1WF1",
+    "HEPWIND1",
+    "KIATAWF1",
+    "MACARTH1",
+    "MAROOWF1",
+    "MERCER01",
+    "MLWF1",
+    "MOORAWF1",
+    "MRTLSWF1",
+    "MTGELWF1",
+    "MUWAWF1",
+    "MUWAWF2",
+    "OAKLAND1",
+    "PORTWF",
+    "RYANCWF1",
+    "SALTCRK1",
+    "STOCKYD1",
+    "TIMWEST",
+    "TOORAWF",
+    "WAUBRAWF",
+    "WONWP",
+    "YAMBUKWF",
+    "YAWWF1",
+    "YENDWF1",
+    "YSWF1"
+  ],
+  "solar_duids": [
+    "BANN1",
+    "COHUNSF1",
+    "GANNSF1",
+    "GLENSF1",
+    "GLRWNSF1",
+    "KARSF1",
+    "KIAMSF1",
+    "NUMURSF1",
+    "WEMENSF1",
+    "WINTSF1",
+    "YATSF1"
+  ],
+  "generation_information_file": "data/raw/aemo_5min_2024/nem-generation-information-october-2024.xlsx",
+  "generation_information_sha256": "ed5de63e014142da49f0fd20c3cf75aa18182cc3907e76728db1cf208fc07085",
+  "monthly_archives": [
+    {
+      "year_month": "2024-01",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202401010000.zip",
+      "bytes": 22576818,
+      "sha256": "d07beea6bea8692f915590bbc13e05119653d742d6aaf6e24283131d647bb7b5"
+    },
+    {
+      "year_month": "2024-01",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202401010000.zip",
+      "bytes": 1584114,
+      "sha256": "a519ca164ebd25998cd5b7740df3e80f92c938595508d95c7e6c0bcdacaab5ff"
+    },
+    {
+      "year_month": "2024-01",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHREGIONSUM_202401010000.zip",
+      "bytes": 4849914,
+      "sha256": "c78ddbed93d930557ba7beef7ba3ed8f06f5f98f18016631840126d69b47b3d8"
+    },
+    {
+      "year_month": "2024-01",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_ROOFTOP_PV_ACTUAL_202401010000.zip",
+      "bytes": 193108,
+      "sha256": "a4733f62985a795b948612311c05f564cb8a33e2e7b37c82461fa4ca5d11c796"
+    },
+    {
+      "year_month": "2024-02",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202402010000.zip",
+      "bytes": 24959947,
+      "sha256": "c974eac6aea7a771e484c9ecfc28bc2912427f1319526b0c640e8146cf66c8d9"
+    },
+    {
+      "year_month": "2024-02",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202402010000.zip",
+      "bytes": 1513215,
+      "sha256": "c523a66c3f68896ea620dd327d71a7b600970bdbcf94a1e1530bb784c5cfed68"
+    },
+    {
+      "year_month": "2024-02",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHREGIONSUM_202402010000.zip",
+      "bytes": 4696181,
+      "sha256": "819bd2c8398c67e2bed0f4af52e4f0dda293b54f742394989b5c827d13d08bdd"
+    },
+    {
+      "year_month": "2024-02",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_ROOFTOP_PV_ACTUAL_202402010000.zip",
+      "bytes": 177343,
+      "sha256": "57128bf7ff90dd22f6f5065977a384e59cfec8d66f3c1b7abd7892a2b742498c"
+    },
+    {
+      "year_month": "2024-03",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202403010000.zip",
+      "bytes": 26555438,
+      "sha256": "5f1aa705b72bce47e222abbb38c2bbf20672e1db6c8165b003118d53888a5db2"
+    },
+    {
+      "year_month": "2024-03",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202403010000.zip",
+      "bytes": 1573399,
+      "sha256": "6b82ab6a0c7524b24efb2b755248ee95176c0f0294ab755637939f15ce7bf768"
+    },
+    {
+      "year_month": "2024-03",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHREGIONSUM_202403010000.zip",
+      "bytes": 4923949,
+      "sha256": "efbf937ccc1134c4021d3dacd2f82334dc7c483b830b320c614ae6faf812e6a6"
+    },
+    {
+      "year_month": "2024-03",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_ROOFTOP_PV_ACTUAL_202403010000.zip",
+      "bytes": 187993,
+      "sha256": "01ef86c209e631bcc7c50f92c6dc6647dc7712cb64507560185e429ae8e04828"
+    },
+    {
+      "year_month": "2024-04",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202404010000.zip",
+      "bytes": 21314358,
+      "sha256": "ad1e914684e02e5bfa63faa6dc10cfeb640e1653f3633f2f349a3852e6587c82"
+    },
+    {
+      "year_month": "2024-04",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202404010000.zip",
+      "bytes": 1531444,
+      "sha256": "2ebbcba964e8e15442ef86ce583ca726a375c4d757366cb3af91f00a4eb3e4e4"
+    },
+    {
+      "year_month": "2024-04",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHREGIONSUM_202404010000.zip",
+      "bytes": 4571235,
+      "sha256": "27dc9fb1a4e3054349f20876eb04d538e51c47b22c8a9bdd593567b3429a0a81"
+    },
+    {
+      "year_month": "2024-04",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_ROOFTOP_PV_ACTUAL_202404010000.zip",
+      "bytes": 177343,
+      "sha256": "39626456ae89c92d1505a17e27415f237e532621d5d115d879b07e4b9509adc8"
+    },
+    {
+      "year_month": "2024-05",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202405010000.zip",
+      "bytes": 26290753,
+      "sha256": "741ed97259fcc58a4264fb18540c31926f46a184a170cf401814684411434ff1"
+    },
+    {
+      "year_month": "2024-05",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202405010000.zip",
+      "bytes": 1870067,
+      "sha256": "7f712d805651b6cc7c3142075ccd4e84d91c84d5821a4aaae79dbe9eb3b2e3eb"
+    },
+    {
+      "year_month": "2024-05",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHREGIONSUM_202405010000.zip",
+      "bytes": 5201241,
+      "sha256": "3644c22a6cd9b83da8bffe5303ed46b70ff90713314b3fdbe9c2d30f3f6412cd"
+    },
+    {
+      "year_month": "2024-05",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_ROOFTOP_PV_ACTUAL_202405010000.zip",
+      "bytes": 180303,
+      "sha256": "001a8454f08ced2b67cf9f9342e9f81515558ac2d0d5462a9c4058c5a3b780e4"
+    },
+    {
+      "year_month": "2024-06",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202406010000.zip",
+      "bytes": 25791691,
+      "sha256": "6815dd2fff1417ac08f3d7e696da6166440c0f06b1e511ebad81d62577217a6f"
+    },
+    {
+      "year_month": "2024-06",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202406010000.zip",
+      "bytes": 1809746,
+      "sha256": "93a778424246491dd482425f8d71470d2a2cd9045e573c800cfb441e05f0c415"
+    },
+    {
+      "year_month": "2024-06",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHREGIONSUM_202406010000.zip",
+      "bytes": 5056153,
+      "sha256": "560f23d2ce8777b92740d2810bc4e70ed1cc0a11914483252c2e33da2ffedef3"
+    },
+    {
+      "year_month": "2024-06",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_ROOFTOP_PV_ACTUAL_202406010000.zip",
+      "bytes": 172132,
+      "sha256": "d667fd24c3992c274884dacb1c3020ca4a60e7c182a9165eb45e80c1abe23743"
+    },
+    {
+      "year_month": "2024-07",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202407010000.zip",
+      "bytes": 27095474,
+      "sha256": "31804ec05289f3f2292191de8aab8c2aaed0d4881baa871478ab3bcdfcc426b2"
+    },
+    {
+      "year_month": "2024-07",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202407010000.zip",
+      "bytes": 1703588,
+      "sha256": "cad08133808694dde84da237d250c7747d334cd6de1484e1cc225298bace7037"
+    },
+    {
+      "year_month": "2024-07",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHREGIONSUM_202407010000.zip",
+      "bytes": 5322891,
+      "sha256": "09a314d4f16e36763191e753f8ecff7d48be3dd7dbd7d0bc2f9817b829433087"
+    },
+    {
+      "year_month": "2024-07",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_ROOFTOP_PV_ACTUAL_202407010000.zip",
+      "bytes": 175297,
+      "sha256": "271e33d8eae6acb2388cf419f3f70defeea0499b7577dc946d46ffc741610cca"
+    },
+    {
+      "year_month": "2024-08",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202408010000.zip",
+      "bytes": 21775934,
+      "sha256": "5aa2747e0ce5fc9a377550b6367a509a0b94095cea543d2a4816a37cd177a58c"
+    },
+    {
+      "year_month": "2024-08",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202408010000.zip",
+      "bytes": 2297410,
+      "sha256": "7066cce8ffc1ba0bfdfaa61d1d0bff3b34100a87df07a3f8b05e23913a57a253"
+    },
+    {
+      "year_month": "2024-08",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHREGIONSUM%23FILE01%23202408010000.zip",
+      "bytes": 5845889,
+      "sha256": "a65b04d980134633041613237a55455b7c834b1c061605fe08475b31b118c68d"
+    },
+    {
+      "year_month": "2024-08",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23ROOFTOP_PV_ACTUAL%23FILE01%23202408010000.zip",
+      "bytes": 190372,
+      "sha256": "860cfe0553c04241287ce2f17546c90bc439f139462c464cd960c051b4ba398e"
+    },
+    {
+      "year_month": "2024-09",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202409010000.zip",
+      "bytes": 21241428,
+      "sha256": "0beda530d6fb6afef33cf905fc320217898d4975df4a3ea4b8ca6dbafc9e6eaa"
+    },
+    {
+      "year_month": "2024-09",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202409010000.zip",
+      "bytes": 2200223,
+      "sha256": "3ad101a82181c4394a08cecd532003423129b6bb3a182c2a9e32b3356cafb313"
+    },
+    {
+      "year_month": "2024-09",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHREGIONSUM%23FILE01%23202409010000.zip",
+      "bytes": 5685173,
+      "sha256": "55d24aec074a12e365fc1d662c1fe9c4b71023809fda41d3ffdb37ffd90657e0"
+    },
+    {
+      "year_month": "2024-09",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23ROOFTOP_PV_ACTUAL%23FILE01%23202409010000.zip",
+      "bytes": 192402,
+      "sha256": "51f337a70df7a955f8eb819ff14e410ce679555f66af86416b3f1ec419204708"
+    },
+    {
+      "year_month": "2024-10",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202410010000.zip",
+      "bytes": 21855822,
+      "sha256": "c226ddee21a7ed673d20756d0d5cb0d41814324f1a1a812252e051e861bea3df"
+    },
+    {
+      "year_month": "2024-10",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202410010000.zip",
+      "bytes": 2379378,
+      "sha256": "4d926848904278971554e934fa6ca9c54e15ad3e991cbd19e6f5d353c32a804e"
+    },
+    {
+      "year_month": "2024-10",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHREGIONSUM%23FILE01%23202410010000.zip",
+      "bytes": 5965328,
+      "sha256": "9f8f2e561c640d6c7e1d7b45a4dd5c275e6fcc9f49efe0521f575973a653998c"
+    },
+    {
+      "year_month": "2024-10",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23ROOFTOP_PV_ACTUAL%23FILE01%23202410010000.zip",
+      "bytes": 201120,
+      "sha256": "f539c14602a97bfaca19887c2d9c10d96969f43b5ed0189a4ad3c0e3221c6034"
+    },
+    {
+      "year_month": "2024-11",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202411010000.zip",
+      "bytes": 27417569,
+      "sha256": "699dab2f3acd8af9803365927593157bee3b199c214ad17811234ca9493da777"
+    },
+    {
+      "year_month": "2024-11",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202411010000.zip",
+      "bytes": 2240490,
+      "sha256": "a8eb548ef8bbf856aeecad3fad71890984969a59e9114a7fd90b9dfa586cc900"
+    },
+    {
+      "year_month": "2024-11",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHREGIONSUM%23FILE01%23202411010000.zip",
+      "bytes": 5831254,
+      "sha256": "68afb54af860b75f81152bfa2c27bec7bb857395d713635688bd96a4fe7c9878"
+    },
+    {
+      "year_month": "2024-11",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23ROOFTOP_PV_ACTUAL%23FILE01%23202411010000.zip",
+      "bytes": 201568,
+      "sha256": "cae63cefdf627ac402d2c3fadf63c73b7430d5253977602f7746617181405dea"
+    },
+    {
+      "year_month": "2024-12",
+      "table": "DISPATCH_UNIT_SCADA",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202412010000.zip",
+      "bytes": 30367823,
+      "sha256": "cdeaa61a4a9a974e6aa75846c11d504dec60f8171fe2de768ea87235a54f114b"
+    },
+    {
+      "year_month": "2024-12",
+      "table": "DISPATCHPRICE",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202412010000.zip",
+      "bytes": 2140354,
+      "sha256": "5602df252a1f4768925b0445b6b2a2960fb236fa785ce329c310d8237a503945"
+    },
+    {
+      "year_month": "2024-12",
+      "table": "DISPATCHREGIONSUM",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHREGIONSUM%23FILE01%23202412010000.zip",
+      "bytes": 6093149,
+      "sha256": "8ee01732f0a28873173fcf365ee83bc4f0eef15e00a281fbaa58944fcac1a861"
+    },
+    {
+      "year_month": "2024-12",
+      "table": "ROOFTOP_PV_ACTUAL",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23ROOFTOP_PV_ACTUAL%23FILE01%23202412010000.zip",
+      "bytes": 213467,
+      "sha256": "094866d52c085d0f68d5e7aa9cc695fa12752ad90a78a904f42658f3503842fc"
+    }
+  ],
+  "processed_file": "data/processed/VIC_NEM_5min_2024.csv",
+  "processed_sha256": "ac6362bbbd5f16f471281927b00dff60de0efe27b22b2151959e4487d91eaea8",
+  "unit_conversion": "SCADA generation levels and regional MW quantities multiplied by 5/60 under a constant-power approximation to obtain five-minute interval-energy proxies in MWh; SCADAVALUE is an instantaneous reading, not metered settlement energy",
+  "target_semantics": "SCADA-based five-minute interval-energy proxy",
+  "absolute_loss_interpretation": "AUD-denominated price-weighted surrogate loss based on the interval-energy proxy; not metered settlement loss",
+  "rooftop_pv_source": "AEMO MMSDM ROOFTOP_PV_ACTUAL, VIC1, TYPE=MEASUREMENT, POWER field",
+  "rooftop_pv_native_resolution": "30-minute interval-ending observations",
+  "rooftop_pv_alignment": "causal forward fill to five-minute feature timestamps; each row uses only the most recent rooftop-PV measurement available by that timestamp",
+  "rooftop_pv_role": "historical input feature only; no future rooftop-PV value is used"
+}

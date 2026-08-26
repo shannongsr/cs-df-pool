@@ -1,0 +1,31 @@
+{
+  "gate": "E3 direct decision baseline audit",
+  "methods": {
+    "U-RQ--TCN": "TCN median plus unweighted validation-tune residual quantile",
+    "PW-RQ--TCN": "TCN median plus validation-price-weighted validation-tune residual quantile"
+  },
+  "information_boundary": "No test price enters a forecast; realized test RRP is read only for ex-post loss.",
+  "seeds": [
+    17,
+    23,
+    31
+  ],
+  "ratios": [
+    "1:1",
+    "2:1",
+    "3:1",
+    "1:2",
+    "1:3"
+  ],
+  "input_sha256": {
+    "data/processed/VIC_NEM_30min_2017-2021.csv": "9f4f08ed4fb3f67687b20eca9488c827cbf7203834be20c16bf71d97d477f1e4",
+    "data/processed/NSW_NEM_30min_2017-2021.csv": "3573594f7b4407b371b9c8d411082be72041a613204de3d1a78664bc3d9f7411"
+  },
+  "outputs": [
+    "results/tables/gateE3_direct_baselines_by_seed.csv",
+    "results/tables/gateE3_direct_baselines_summary.csv",
+    "results/tables/gateE3_direct_baseline_parameters.csv",
+    "results/tables/gateE3_direct_baseline_statistics.csv",
+    "results/economic_losses/gateE3_direct_baselines_daily_losses.csv"
+  ]
+}

@@ -1,0 +1,41 @@
+# Gate 2 runtime version derived from experiment_vic.yaml.
+# The data protocol, 336-step context, split boundaries, optimizer, and
+# evaluation definitions remain unchanged. Only the M4/16 GB execution
+# settings are adapted to make three-seed development validation tractable.
+
+base_config: configs/provenance/experiment_vic.yaml
+gate: Gate 2
+hardware_runtime:
+  device: mps
+  batch_size: 4096
+  max_epochs: 80
+  early_stopping_patience: 10
+  reason: "MPS benchmark showed the frozen 256-batch/64-channel exploratory setting was impractical; the reduced 32-channel TCN preserves six dilation levels and the full 336-step information window."
+
+model_runtime:
+  architecture: causal_quantile_tcn
+  input_features:
+    - wind_generation_MWh
+    - rrp_AUD_per_MWh
+    - total_demand_MWh
+    - solar_generation_MWh
+    - rooftop_pv_MWh
+  context_steps: 336
+  horizon_steps: 1
+  channels: [32, 32, 32, 32, 32, 32]
+  kernel_size: 3
+  dilations: [1, 2, 4, 8, 16, 32]
+  dropout: 0.10
+  quantiles: [0.1, 0.5, 0.9]
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  initialization: xavier_uniform
+  development_seeds: [17, 23, 31]
+
+evaluation_runtime:
+  scaler_fit: train_only
+  early_stopping_split: validation_only
+  test_tuning: false
+  baseline_interval_residuals_fit: train_only

@@ -1,0 +1,57 @@
+{
+  "gate": "Gate C",
+  "status": "passed_external_validity",
+  "region": "NSW",
+  "scope": {
+    "resolution": "30min",
+    "horizon_steps": 1,
+    "coverage": "2017-07-01 through 2021-06-30",
+    "seeds": [
+      17,
+      23,
+      31
+    ]
+  },
+  "data_path": "data/processed/NSW_NEM_30min_2017-2021.csv",
+  "data_sha256": "3573594f7b4407b371b9c8d411082be72041a613204de3d1a78664bc3d9f7411",
+  "data_checks": {
+    "rows": 70128,
+    "region": "['NSW']",
+    "start": "2017-07-01 00:00:00",
+    "end": "2021-06-30 23:30:00",
+    "timestamps_unique": true,
+    "timestamps_monotonic": true,
+    "all_intervals_30_minutes": true,
+    "no_missing_values": true
+  },
+  "method_protocol": "frozen CS--DF-Pool effective TCN-CQR + PatchTST-lite pool; unconstrained simplex; CostSensitive residual shift",
+  "device": "mps",
+  "fit_partition": "train for scaling/model fit; validation tune for pool weights and shift; validation calibration for causal CQR; test for ex-post audit only",
+  "future_price_used_for_fit": false,
+  "summary": {
+    "region": "NSW",
+    "main_TEL_mean_million_AUD": 17.944915172670264,
+    "cost_sensitive_TEL_mean_million_AUD": 22.74644780678136,
+    "EVC_mean_pct_vs_CostSensitive": 21.05912479509352,
+    "EVC_sd_pct_vs_CostSensitive": 5.915216831798758,
+    "tail_threshold_AUD_per_MWh": 2177.4889560500046,
+    "tail_removed_intervals": 53,
+    "tail_trim_EVC_mean_pct_vs_CostSensitive": 7.459319352103213,
+    "main_PICP_mean": 0.8076996197718631,
+    "cost_PICP_mean": 0.8022496831432192,
+    "main_MAE_mean_MWh": 16.198328821560178,
+    "cost_MAE_mean_MWh": 17.441987489628787
+  },
+  "pass_checks": {
+    "positive_mean_EVC": true,
+    "positive_tail_trim_EVC": true,
+    "PICP_near_nominal": true
+  },
+  "outputs": [
+    "results/gateC_nsw/predictions/",
+    "results/gateC_nsw/tables/gateC_nsw_economic_by_seed.csv",
+    "results/gateC_nsw/tables/gateC_nsw_metrics.csv",
+    "results/gateC_nsw/tables/gateC_nsw_statistical_tests.csv",
+    "results/gateC_nsw/gateC_nsw_daily_losses.csv"
+  ]
+}

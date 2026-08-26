@@ -1,0 +1,174 @@
+# Frozen starting protocol for the FVAI VIC experiment.
+# Any change after the first test evaluation must be recorded as a new config version.
+
+project: FVAI
+dataset:
+  processed_file: data/processed/VIC_NEM_30min_2017-2021.csv
+  region: VIC
+  source_period: "2017-07-01 00:00:00 to 2021-06-30 23:30:00"
+  frequency: 30min
+  target: wind_generation_MWh
+  price: rrp_AUD_per_MWh
+  auxiliary_features:
+    - total_demand_MWh
+    - solar_generation_MWh
+    - rooftop_pv_MWh
+
+hardware:
+  cpu: Apple M4, 10 cores
+  memory_gb: 16
+  tuning_device: mps
+  final_report_device: cpu
+  cpu_threads: 8
+  reason: "MPS accelerates exploration; CPU reruns provide the deterministic primary tables."
+
+protocol:
+  forecast_horizon_steps: 1
+  context_steps: 336  # one week of 30-minute observations
+  input_availability: "Only values through time t are allowed for a forecast of t+1."
+  split:
+    method: chronological
+    train_fraction: 0.70
+    validation_fraction: 0.15
+    test_fraction: 0.15
+    train_end_exclusive: "2020-04-18 16:30:00"
+    validation_end_exclusive: "2020-11-23 20:00:00"
+  scaling:
+    method: standard_scaler
+    fit_on: train_only
+  no_external_wind_forecast: true
+
+forecasting:
+  quantiles: [0.1, 0.5, 0.9]
+  objective: mean_pinball_loss
+  point_forecast: q50
+  max_epochs: 150
+  early_stopping:
+    monitor: validation_pinball_loss
+    patience: 20
+    min_delta: 0.0001
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  lr_scheduler: ReduceLROnPlateau
+  scheduler_factor: 0.5
+  scheduler_patience: 5
+  min_learning_rate: 0.00001
+  batch_size: 256
+  gradient_clip_norm: 1.0
+  dataloader_workers: 0
+  initialization: xavier_uniform
+
+models:
+  persistence:
+    type: last_value
+  seasonal_persistence:
+    type: lagged_value
+    lag_steps: 48
+  TCN:
+    channels: [64, 64, 64, 64, 64, 64]
+    kernel_size: 3
+    dilations: [1, 2, 4, 8, 16, 32]
+    dropout: 0.10
+  BiGRU:
+    hidden_size: 64
+    layers: 2
+    bidirectional: true
+    dropout: 0.10
+  LSTM:
+    hidden_size: 64
+    layers: 2
+    dropout: 0.10
+  PatchTST_lite:
+    d_model: 64
+    heads: 4
+    layers: 2
+    feedforward_dim: 128
+    patch_length: 16
+    stride: 8
+    dropout: 0.10
+
+hyperparameter_selection:
+  search_space_shared_by_neural_backbones:
+    learning_rate: [0.001, 0.0003]
+    hidden_or_channel_width: [32, 64]
+    dropout: [0.10, 0.20]
+  max_trials_per_backbone: 8
+  selection_metric: validation_pinball_loss
+  selection_seed: 17
+  test_used_during_selection: false
+  final_seeds: [17, 23, 31]
+
+economics:
+  main_price_weight: "max(abs(rrp_t_plus_1), 1.0)"
+  price_used_as_feature: "lagged_price_through_t_only"
+  penalty_ratios_under_to_over: [[1, 1], [2, 1], [3, 1], [1, 2], [1, 3]]
+  main_penalty_ratio: [2, 1]
+  alternative_price_weight_checks:
+    - "max(rrp_t_plus_1, 0)"
+    - "max(abs(rrp_t_plus_1), 5.0)"
+  aggregate_unit: daily
+  intervals_per_day: 48
+
+decision_focused_pool:
+  candidate_models: [TCN_CQR, PatchTST_lite, HGBQuantile, LightGBMQuantile, BiGRU, LSTM]
+  quantiles: [0.1, 0.5, 0.9]
+  weight_constraint: nonnegative_simplex
+  anchor_model: TCN_CQR
+  mainline_trust_radius_l2: null
+  economic_regularization: 0.20
+  mainline_trust_regularization: 0.0
+  sensitivity_trust_radius_l2: [0.5, 0.75, 1.0]
+  sensitivity_trust_regularization: 0.10
+  fit_partition: validation_tune_only
+  execution_order: raw_quantiles_then_DFPool_then_rolling_CQR_then_CostSensitive_shift
+  interval_calibration: causal_rolling_cqr
+  calibration_window_candidates: [48, 96, 336, 672]
+  calibration_window_selection: validation_calibration_only
+  test_update: prior_realized_observation_only
+  no_future_price_input_at_test: true
+
+evaluation:
+  deterministic_metrics: [MAE, RMSE, nMAE, nRMSE]
+  probabilistic_metrics: [PinballLoss, PICP, PINAW]
+  publication_exposure_metrics:
+    - cumulative_price_weighted_asymmetric_exposure_loss
+    - relative_exposure_loss_reduction_vs_CostSensitive
+    - mean_daily_exposure_loss
+    - median_daily_exposure_loss
+  retained_internal_result_aliases: [TEL, EVC, relative_gain]
+  market_scope:
+    definition: stylized_price_weighted_asymmetric_exposure_loss_proxy
+    realized_revenue_claim: false
+    NEM_settlement_reconstruction: false
+  normalization:
+    nMAE_nRMSE_denominator: "mean training-set wind generation"
+    PINAW_denominator: "training-set wind-generation range"
+    interval_nominal_coverage: 0.80
+  reporting: "mean plus/minus standard deviation over three final development seeds [17, 23, 31]"
+  significance:
+    unit: daily_loss
+    test: Wilcoxon_signed_rank
+    correction: Holm
+    confidence_interval: 95_percent_block_bootstrap
+    block_length_days: 7
+    effect_size: rank_biserial_correlation
+
+required_comparisons:
+  - persistence
+  - seasonal_persistence
+  - TCN_unadjusted
+  - fixed_bias_correction
+  - price_threshold_correction
+  - cost_sensitive_correction
+  - quantile_economic_decision
+  - FVAI_Fixed
+  - FVAI_Adaptive
+
+reproducibility:
+  save_config_with_each_run: true
+  save_seed: true
+  save_model_checkpoint: true
+  save_predictions: true
+  save_rule_activations: true
+  save_environment_versions: true

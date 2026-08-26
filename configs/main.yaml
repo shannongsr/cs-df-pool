@@ -1,0 +1,59 @@
+project:
+  name: CS-DF-Pool
+  manuscript_title: Decision-Focused Quantile Pooling with Uncertainty Calibration for Cost-Sensitive Probabilistic Wind Power Forecasting and Market-Oriented Evaluation
+
+historical_experiment:
+  regions: [VIC, NSW]
+  frequency_minutes: 30
+  period: 2017-07-01 to 2021-06-30
+  context_steps: 336
+  horizon_steps: 1
+  split: chronological_70_15_15
+  validation_tune_fraction: 0.70
+  validation_calibration_fraction: 0.30
+  random_seeds: [17, 23, 31]
+
+model_bank:
+  quantiles: [0.1, 0.5, 0.9]
+  components:
+    - Causal_TCN
+    - Lightweight_PatchTST
+    - HGB_Quantile
+    - LightGBM_Quantile
+    - BiGRU
+    - LSTM
+  input_to_pool: raw_candidate_quantiles
+  non_crossing_correction: cumulative_maximum
+
+decision_focused_pooling:
+  constraint: nonnegative_simplex
+  fit_partition: validation_tune_only
+  objective:
+    normalized_price_weighted_asymmetric_loss: 1.0
+    normalized_pinball_loss: 0.20
+  trust_region: null
+
+uncertainty_calibration:
+  method: causal_rolling_CQR
+  nominal_coverage: 0.80
+  historical_window_steps: 672
+  fit_partition: validation_calibration_only
+  test_update: prior_realized_observation_only
+
+cost_sensitive_decision:
+  method: validation_residual_quantile_shift
+  principal_penalty_ratio: "2:1"
+  sensitivity_ratios: ["1:1", "2:1", "3:1", "1:2", "1:3"]
+  test_price_use: ex_post_loss_evaluation_only
+  price_weight: max(abs(RRP), 1.0)
+
+five_minute_robustness:
+  region: VIC
+  period: 2024
+  target_frequency_minutes: 5
+  physical_history_days: 7
+  native_lags: 2016
+  sampled_input_steps: 336
+  input_sampling_minutes: 30
+  components: [CQR_TCN, Lightweight_PatchTST]
+  quantity: SCADA_based_interval_energy_proxy

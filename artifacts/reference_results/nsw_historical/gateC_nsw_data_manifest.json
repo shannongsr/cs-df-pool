@@ -1,0 +1,77 @@
+{
+  "gate": "Gate C - NSW external-validity data lock",
+  "source": "/tmp/fvai_gateC_raw.FqysSZ/ManchesterEtal_NEM.dta",
+  "source_sha256": "413b2b886936259a105759f026080cc072979c626b2a4748abff7026d1e8df87",
+  "output": "data/processed/NSW_NEM_30min_2017-2021.csv",
+  "output_sha256": "3573594f7b4407b371b9c8d411082be72041a613204de3d1a78664bc3d9f7411",
+  "source_rows_retained": 1122048,
+  "collapsed_rows": 70128,
+  "checks": {
+    "region_only_nsw": true,
+    "rows_match_expected_half_hours": true,
+    "start_matches_vic_protocol": true,
+    "end_matches_vic_protocol": true,
+    "timestamps_unique": true,
+    "timestamps_monotonic": true,
+    "all_intervals_30_minutes": true,
+    "no_missing_values": true
+  },
+  "regional_field_consistency": [
+    {
+      "field": "WindGen",
+      "max_within_timestamp_range": 0.0,
+      "tolerance": 0.0001,
+      "inconsistent_timestamps": 0
+    },
+    {
+      "field": "RRP",
+      "max_within_timestamp_range": 0.0,
+      "tolerance": 1e-05,
+      "inconsistent_timestamps": 0
+    },
+    {
+      "field": "Total_DemandMWh",
+      "max_within_timestamp_range": 0.0,
+      "tolerance": 1e-05,
+      "inconsistent_timestamps": 0
+    },
+    {
+      "field": "SolarGen",
+      "max_within_timestamp_range": 0.0,
+      "tolerance": 1e-05,
+      "inconsistent_timestamps": 0
+    },
+    {
+      "field": "RoofPV_MWh",
+      "max_within_timestamp_range": 0.0,
+      "tolerance": 1e-05,
+      "inconsistent_timestamps": 0
+    }
+  ],
+  "states_present_in_source": [
+    "NSW",
+    "QLD",
+    "VIC"
+  ],
+  "states_with_records_in_source": [
+    "NSW",
+    "QLD",
+    "VIC"
+  ],
+  "note": "SA and TAS are categorical levels in the Stata schema but have no records in this archive; NSW is the predeclared second region.",
+  "protocol": {
+    "frequency": "30min",
+    "coverage": "2017-07-01 through 2021-06-30",
+    "columns": [
+      "timestamp",
+      "region",
+      "STATE",
+      "wind_generation_MWh",
+      "rrp_AUD_per_MWh",
+      "total_demand_MWh",
+      "solar_generation_MWh",
+      "rooftop_pv_MWh"
+    ],
+    "future_price_used_for_fit": false
+  }
+}

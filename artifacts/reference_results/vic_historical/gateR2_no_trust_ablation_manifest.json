@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "gate": "R2",
+  "trust_region_used": false,
+  "seeds": [
+    17,
+    23,
+    31
+  ],
+  "penalty_ratio": "2:1",
+  "rolling_cqr_window": 672,
+  "nominal_coverage": 0.8,
+  "validation_tune_fraction": 0.7,
+  "variants": [
+    "EqualWeight_AnchorShift",
+    "PinballOnly_AnchorShift",
+    "EconomicOnly_AnchorShift",
+    "Joint_AnchorShift",
+    "Joint_PriceWeightedAnchorShift",
+    "Joint_PooledResidualShift",
+    "Joint_NoShift"
+  ],
+  "price_weighted_anchor_shift": {
+    "residual_source": "CQR--TCN raw median on validation-tune",
+    "sample_weight": "max(abs(validation RRP), 1 AUD/MWh)",
+    "quantile": 0.6666666666666666
+  },
+  "joint_anchor_reproduction_max_abs_difference_AUD": 0.0,
+  "test_prices_used_for_parameter_estimation": false,
+  "statistical_unit": "220 calendar days after equal averaging across three seeds"
+}

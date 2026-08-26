@@ -1,0 +1,47 @@
+status: predeclared_before_window_outcome_inspection
+gate: Gate E2a blocked temporal-window robustness
+created: 2026-08-24
+
+inputs:
+  region: VIC
+  frozen_test_predictions: results/predictions/notrust_cs_dfpool_seed{seed}_test.csv
+  frozen_reference_decisions: results/predictions/gate3_decisions_all_seeds.csv
+  seeds: [17, 23, 31]
+  test_intervals: 10520
+  test_calendar_days: 220
+
+window_protocol:
+  method: four_contiguous_equal_calendar_day_blocks
+  number_of_windows: 4
+  calendar_days_per_window: 55
+  inspect_outcomes_before_lock: false
+  rolling_origin_claim: false
+
+loss_protocol:
+  publication_metric: cumulative_price_weighted_asymmetric_exposure_loss
+  internal_alias: TEL_AUD_equivalent
+  under_over_penalty_ratio: "2:1"
+  price_weight: max(abs(RRP), 1.0)
+  reference: CostSensitive
+  future_test_price_use: ex_post_evaluation_only
+
+tail_protocol:
+  rule: remove_top_absolute_RRP_intervals_within_each_window
+  fraction: 0.005
+  count_rule: ceil
+  price_ranking_tie_break: timestamp_ascending_stable
+
+statistics:
+  seed_summary: arithmetic_mean_and_sample_standard_deviation
+  daily_unit: calendar_day_after_equal_weight_seed_aggregation
+  bootstrap: circular_contiguous_block
+  block_length_days: 7
+  repetitions: 5000
+  random_state: 20260824
+
+pass_rule:
+  minimum_positive_full_windows: 3
+  minimum_positive_tail_trimmed_windows: 3
+  maximum_single_window_share_of_positive_improvement: 0.80
+  interpretation_if_passed: proceed_to_Gate_E2b_design
+  interpretation_if_failed: retain_tail_or_event_conditional_claim_and_do_not_expand_claim

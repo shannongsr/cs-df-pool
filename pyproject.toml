@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs-df-pool"
+version = "0.1.0"
+description = "Decision-focused quantile pooling with uncertainty calibration for wind-power forecasting"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "Shirong Guo"},
+  {name = "Jingxuan Zhang"},
+  {name = "Xi Cui"},
+  {name = "Kunfu Wang"},
+]
+dependencies = [
+  "lightgbm>=4.0,<5",
+  "matplotlib>=3.8,<4",
+  "numpy>=1.26,<3",
+  "pandas>=2.1,<3",
+  "PyYAML>=6,<7",
+  "scikit-learn>=1.4,<2",
+  "scipy>=1.11,<2",
+  "torch>=2.2,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+
+[project.scripts]
+cs-df-pool = "cs_df_pool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cs_df_pool*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+ignore = ["F841"]

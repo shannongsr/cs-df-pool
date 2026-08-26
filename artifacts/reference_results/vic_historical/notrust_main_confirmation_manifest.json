@@ -1,0 +1,38 @@
+{
+  "status": "final_mainline_confirmed",
+  "canonical_config": "configs/experiment_vic_mainline_cs_dfpool.yaml",
+  "method": "CS_DFPool_unconstrained",
+  "seeds": [
+    17,
+    23,
+    31
+  ],
+  "ratios": [
+    "1:1",
+    "2:1",
+    "3:1",
+    "1:2",
+    "1:3"
+  ],
+  "candidate_quantiles": "q10_raw/q50_raw/q90_raw followed by deterministic cumulative-maximum non-crossing correction",
+  "fit_rule": "validation-tune simplex objective with economic_coef=1.0, pinball_coef=0.20, trust_coef=0.0, trust_radius=None",
+  "test_prices_used_for_prediction": false,
+  "outputs": [
+    "results/tables/main_results.csv",
+    "results/tables/notrust_main_economic_by_seed.csv",
+    "results/tables/notrust_main_metrics.csv",
+    "results/tables/notrust_dfpool_metrics.csv",
+    "results/tables/notrust_dfpool_economic_by_seed.csv",
+    "results/tables/notrust_main_robustness_summary.csv",
+    "results/tables/notrust_main_statistical_tests.csv",
+    "results/tables/notrust_block_bootstrap_sensitivity.csv",
+    "results/tables/pool_candidate_quantile_crossing.csv",
+    "results/economic_losses/notrust_main_daily_losses.csv",
+    "results/economic_losses/notrust_dfpool_daily_losses.csv",
+    "results/predictions/notrust_dfpool_seed{17,23,31}_validation.csv",
+    "results/predictions/notrust_dfpool_seed{17,23,31}_test.csv"
+  ],
+  "main_statistical_unit": "220 calendar days after equal-weight averaging across 3 seeds",
+  "primary_inference": "circular block-bootstrap confidence intervals with 3-, 7-, and 14-day sensitivity; Wilcoxon-Holm is a secondary rank-based check",
+  "historical_trust_region_results": "supplementary sensitivity only; excluded from mainline outputs"
+}

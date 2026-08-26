@@ -1,0 +1,2 @@
+loss_mean_AUD,loss_sd_AUD,baseline_loss_mean_AUD,baseline_loss_sd_AUD,relative_reduction_mean_pct,relative_reduction_sd_pct,tail_excluded_reduction_mean_pct,tail_excluded_reduction_sd_pct,n_seeds,n_test_intervals,n_test_days
+16002081.203171616,341286.95381825656,16363425.364224076,173734.60913024927,2.210628737730158,1.5993493228530087,2.338773029042381,1.7172479756002592,3,17568,61

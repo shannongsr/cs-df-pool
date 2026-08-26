@@ -1,0 +1,84 @@
+{
+  "gate": "E2a blocked temporal-window robustness",
+  "created": "2026-08-24",
+  "protocol_config": "configs/experiment_gateE2a_temporal_windows.yaml",
+  "model_refit": false,
+  "test_outcome_used_to_define_windows": false,
+  "window_definitions": [
+    {
+      "window": "W1",
+      "start_date": "2020-11-23",
+      "end_date": "2021-01-16",
+      "calendar_days": 55,
+      "intervals": 2600,
+      "tail_trim_count": 13
+    },
+    {
+      "window": "W2",
+      "start_date": "2021-01-17",
+      "end_date": "2021-03-12",
+      "calendar_days": 55,
+      "intervals": 2640,
+      "tail_trim_count": 14
+    },
+    {
+      "window": "W3",
+      "start_date": "2021-03-13",
+      "end_date": "2021-05-06",
+      "calendar_days": 55,
+      "intervals": 2640,
+      "tail_trim_count": 14
+    },
+    {
+      "window": "W4",
+      "start_date": "2021-05-07",
+      "end_date": "2021-06-30",
+      "calendar_days": 55,
+      "intervals": 2640,
+      "tail_trim_count": 14
+    }
+  ],
+  "numerical_closure": {
+    "maximum_absolute_difference_AUD": 94.4425111245364,
+    "maximum_relative_difference": 6.228360283592992e-06,
+    "tolerance": 0.0001,
+    "explanation": "sub-AUD-to-100-AUD scale differences arise from decimal precision in frozen exported interval forecasts"
+  },
+  "input_sha256": {
+    "results/predictions/gate3_decisions_all_seeds.csv": "8637bf254ecce659afcd62774d011090346b89fc605f9314f54e076517f53ef3",
+    "results/predictions/notrust_cs_dfpool_seed17_test.csv": "3c266e9a55e4b3add995ea63495077797ca527fcf7722ffcedfe69e6e08e3104",
+    "results/predictions/notrust_cs_dfpool_seed23_test.csv": "8d5690b2f382674b847c041da9919ffe8223c6565f71cf448f26953da4f6134a",
+    "results/predictions/notrust_cs_dfpool_seed31_test.csv": "3e2cf4a34a887f8bf8203b2f7367de4e94e7e8ba24543da8d3d4bf301b696eb7",
+    "results/tables/notrust_main_economic_by_seed.csv": "c98f2c52c6abac972ec22deff12cbf01274be2acb0e45b0d6563c6dde5c217c1"
+  },
+  "outputs": [
+    "results/tables/gateE2a_temporal_windows_by_seed.csv",
+    "results/tables/gateE2a_temporal_windows_summary.csv",
+    "results/tables/gateE2a_temporal_windows_daily_statistics.csv",
+    "results/economic_losses/gateE2a_temporal_windows_daily_losses.csv",
+    "results/tables/gateE2a_decision.json"
+  ],
+  "decision": {
+    "gate": "E2a",
+    "status": "failed",
+    "positive_full_windows": 2,
+    "positive_tail_trimmed_windows": 2,
+    "maximum_single_window_share_of_positive_improvement": 0.9956968731987098,
+    "checks": {
+      "positive_full_windows_at_least_3_of_4": false,
+      "positive_tail_trimmed_windows_at_least_3_of_4": false,
+      "single_window_positive_improvement_share_at_most_0.80": false
+    },
+    "next_step": "retain_event_conditional_claim_and_stop_scope_expansion"
+  },
+  "figure_outputs": [
+    "results/figures/gateE2a_temporal_robustness.png",
+    "results/figures/gateE2a_temporal_robustness.pdf",
+    "fig_gateE2a_temporal_robustness.pdf"
+  ],
+  "figure_sha256": {
+    "results/figures/gateE2a_temporal_robustness.png": "c7e024c078662ed1706d23650be64e716f50d85168db496244dffe73879105a5",
+    "results/figures/gateE2a_temporal_robustness.pdf": "487ca047d1372c1c4d313f019b8f398257e11935655c223f35180f23101a87a5",
+    "fig_gateE2a_temporal_robustness.pdf": "487ca047d1372c1c4d313f019b8f398257e11935655c223f35180f23101a87a5"
+  }
+}
